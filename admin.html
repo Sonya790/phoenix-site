@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель</title>
+    <link rel="stylesheet" href="osnova.css">
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>Админ-панель</h1>
+            <button id="logoutBtn" class="btn">Выйти</button>
+        </div>
+        
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="accounts">Аккаунты</button>
+            <button class="tab-btn" data-tab="orders">Заказы</button>
+        </div>
+        
+        <div class="admin-content">
+            <!-- Секция аккаунтов -->
+            <div class="tab-content active" data-tab="accounts">
+                <div class="accounts-list">
+                    <div class="table-header">
+                        <div class="column">Email</div>
+                        <div class="column">Имя</div>
+                        <div class="column">Телефон</div>
+                        <div class="column">Роль</div>
+                        <div class="column">Действия</div>
+                    </div>
+                    <div class="accounts-container" id="accountsContainer"></div>
+                </div>
+            </div>
+            
+            <!-- Секция заказов -->
+            <div class="tab-content" data-tab="orders">
+                <div class="orders-list">
+                    <div class="table-header">
+                        <div class="column">ID заказа</div>
+                        <div class="column">Пользователь</div>
+                        <div class="column">Дата</div>
+                        <div class="column">Сумма</div>
+                        <div class="column">Статус</div>
+                    </div>
+                    <div class="orders-container" id="ordersContainer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Функция для отображения всех аккаунтов
+        function displayAccounts() {
+            const accountsContainer = document.getElementById('accountsContainer');
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+
+            accountsContainer.innerHTML = '';
+
+            users.forEach(user => {
+                const accountItem = document.createElement('div');
+                accountItem.className = 'account-item';
+                accountItem.innerHTML = `
+                    <div class="column">${user.email}</div>
+                    <div class="column">${user.name}</div>
+                    <div class="column">${user.phone || '-'}</div>
+                    <div class="column">${user.isAdmin ? 'Админ' : 'Пользователь'}</div>
+                    <div class="column">
+                        <button onclick="deleteAccount('${user.id}')" class="delete-btn">Удалить</button>
+                    </div>
+                `;
+                accountsContainer.appendChild(accountItem);
+            });
+        }
+
+        // Функция для отображения всех заказов
+        function displayOrders() {
+            const ordersContainer = document.getElementById('ordersContainer');
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            ordersContainer.innerHTML = '';
+
+            cart.forEach(order => {
+                const orderItem = document.createElement('div');
+                orderItem.className = 'order-item';
+                orderItem.innerHTML = `
+                    <div class="column">Заказ #${order.id}</div>
+                    <div class="column">${order.name}</div>
+                    <div class="column">${new Date().toLocaleDateString()}</div>
+                    <div class="column">${order.price} ₽</div>
+                    <div class="column">Оформлен</div>
+                `;
+                ordersContainer.appendChild(orderItem);
+            });
+        }
+
+        // Функция для удаления аккаунта
+        function deleteAccount(userId) {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const filteredUsers = users.filter(user => user.id !== userId);
+            localStorage.setItem('users', JSON.stringify(filteredUsers));
+            displayAccounts();
+        }
+
+        // Обработчики событий для переключения вкладок
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+
+                const tab = btn.dataset.tab;
+                document.querySelector(`.tab-content[data-tab="${tab}"]`).classList.add('active');
+
+                if (tab === 'accounts') {
+                    displayAccounts();
+                } else {
+                    displayOrders();
+                }
+            });
+        });
+
+        // Обработчик выхода из админ-панели
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.removeItem('currentUser');
+            window.location.href = '../index.html';
+        });
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            displayAccounts();
+        });
+    </script>
+</body>
+</html>

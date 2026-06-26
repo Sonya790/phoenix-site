@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Straikeball</title>
+    <link rel="stylesheet" href="osnova.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Секция товаров -->
+        <section id="all">
+            <div class="section-title">
+                <h2>Все товары</h2>
+            </div>
+            
+        <!-- Навигация -->
+        <nav>
+            <ul>
+                <li><a href="../index.html">Главная</a></li>
+            </ul>
+        </nav>
+
+            <div class="cards-container">
+                <!-- Карточка товара -->
+                <article class="card">
+                    <img src="granata.jpg" alt="Товар 1" class="card-image">
+                    <h3 class="card-title">Граната Воин 3,5 сек </h3>
+                    <p class="card-price">120 ₽</p>
+                    <p class="card-description">Характеристики товара
+Тип продукта: граната
+Модификация: стайкбольная
+Линейка: Воин
+Время действия: 3,5 секунды
+Количество гороха: 4
+Технические параметры
+Время срабатывания: 3,5 секунды
+Количество гороха в комплекте: 4 штуки
+Тип боеприпаса: стайкбольный гранат</p>
+                    <button onclick="addToCart({
+                        id: 'granata-1',
+                        name: 'Граната Воин 3,5 сек',
+                        price: 120,
+                        image: 'granata.jpg'
+                    })" class="btn cart-btn">Добавить в корзину</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- Секция услуг -->
+        <section id="gas">
+            <div class="section-title">
+            </div>
+            <div class="cards-container">
+                <!-- Карточка услуги -->
+                <article class="card">
+                    <img src="gas.jpg" alt="Услуга 1" class="card-image">
+                    <h3 class="card-title">Green gas 100ml</h3>
+                    <p class="card-price">от 850 ₽</p>
+                    <p class="card-description"> Основные характеристики
+Наименование: Зеленый газ (Green Gas)
+Объем: 1000 мл
+Назначение: Заправка страйкбольного оружия системы GBB strike.by
+Технические параметры
+Масса газа: 450 граммов strike.by
+Давление при +20°C: 0,80 МПа strike.by
+Состав: Пропан высокой очистки 99,9% с полиметилсилоксановой жидкостью strike.by
+Особенности применения
+Используется для заправки страйкбольного оружия системы GBB strike.by
+Обеспечивает работу привода в страйкбольном оружии airsoft-rus.ru
+Имеет более низкое давление по сравнению с красным и черным газом airsoft-rus.ru
+Преимущества продукта
+Меньший износ деталей оружия при использовании airsoft-rus.ru
+Оптимальное соотношение объема и массы газа
+Высокая степень очистки пропана</p>
+                    <a href="http://vk.com/rkovalevskiy" class="btn">Добавить в корзину</a>
+                </article>
+            </div>
+        </section>
+        
+        <!-- Секция услуг -->
+        <section id="balls">
+            <div class="section-title">
+            </div>
+            <div class="cards-container">
+                <!-- Карточка услуги -->
+                <article class="card">
+                    <img src="balls.jpg" alt="Услуга 1" class="card-image">
+                    <h3 class="card-title">Шары Angry</h3>
+                    <p class="card-price">от 850 ₽ до 2290 ₽ </p>
+                    <p class="card-description"> Основные характеристики
+Наименование: Зеленый газ (Green Gas)</p>
+                    <a href="http://vk.com/rkovalevskiy" class="btn">Добавить в корзину</a>
+                </article>
+            </div>
+        </section>
+        
+        <!-- Секция услуг -->
+        <section id="smoke">
+            <div class="section-title">
+            </div>
+            <div class="cards-container">
+                <!-- Карточка услуги -->
+                <article class="card">
+                    <img src="smoke.jpg" alt="Услуга 1" class="card-image">
+                    <h3 class="card-title">Дым Призрак</h3>
+                    <p class="card-price">360 ₽ </p>
+                    <p class="card-description"> Основные характеристики
+Наименование: Зеленый газ (Green Gas)</p>
+                    <a href="http://vk.com/rkovalevskiy" class="btn">Купить</a>
+                </article>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

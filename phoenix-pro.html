@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="phoenix-pro.css">
+</head>
+<body>
+    <!-- Progress Indicator -->
+    <div class="progress-container phcode-no-lp-edit ">
+        <div class="progress-indicator">
+            <div class="progress-dot" data-section="2">
+                <span class="dot-number">1</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-dot" data-section="3">
+                <span class="dot-number">2</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-dot" data-section="4">
+                <span class="dot-number">3</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-dot" data-section="5">
+                <span class="dot-number">4</span>
+            </div>
+            <div class="progress-line"></div>
+            <div class="progress-dot" data-section="6">
+                <span class="dot-number">5</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="game-container phcode-no-lp-edit-this">
+        <!-- Section 1: What is Live Preview Editing -->
+        <div class="paper-card section active phcode-no-lp-edit" id="section-1" data-section="1" style="display: none;">
+            <div class="section-header ">
+                <h2 class="section-title">Редактирование в реальном времени</h2>
+                <p class="section-subtitle">Редактируйте свою страницу визуально -&nbsp; <b>Ваш HTML обновляется мгновенно</b></p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <img src="images/editText.png" alt="Edit Text">
+                </div>
+                <div class="feature-item">
+                    <img src="images/imageLib.svg" alt="Image Library">
+                </div>
+                <div class="feature-item">
+                    <img src="images/drahNDrop.png" alt="Drag and Drop">
+                </div>
+                <div class="feature-item">
+                    <img src="images/layoutRulers.png" alt="Layout Rulers">
+                </div>
+            </div>
+
+            <div class="get-started-container phcode-no-lp-edit phcode-dismiss-lp-edit">
+                <button class="get-started-button" id="get-started-button">
+                    <span>Начать</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Section 2: Live Preview Edit -->
+        <div class="paper-card section phcode-no-lp-edit-this" id="section-2" data-section="2">
+            <div class="section-header phcode-no-lp-edit">
+                <h2 class="section-title">Редактирование текста</h2>
+                <p class="section-subtitle">Дважды щелкните, чтобы отредактировать текст ниже и добавить свое имя</p>
+            </div>
+
+            <div class="playground phcode-no-lp-edit-this">
+                <div class="editable-container">
+                    <span id="editable-name" class="editable-text">Привет, ___</span>
+                </div>
+            </div>
+
+            <div class="success-message phcode-no-lp-edit" id="success-message">
+                <span class="success-icon">←</span>
+                <p id="success-message-text">Ваша правка обновила код — отменить: <span id="undo-shortcut"></span>, повторить: <span id="redo-shortcut"></span>.</p>
+            </div>
+
+            <div class="slide-controls phcode-no-lp-edit"></div>
+
+            <div class="hint-content-inline phcode-no-lp-edit" data-section="2">
+                <p style="margin-bottom: 12px; font-weight: 600; color: var(--text-primary);">Чтобы выполнить это задание:</p>
+                <ol>
+                    <li>Дважды щелкните по тексту «Привет, ___»</li>
+                    <li>Замените подчеркивания на свое имя</li>
+                    <li>Нажмите Enter или щёлкните за пределами области, чтобы применить изменения</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Section 3: Change Images Live -->
+        <div class="paper-card section phcode-no-lp-edit-this" id="section-3" data-section="3">
+            <div class="section-header phcode-no-lp-edit">
+                <h2 class="section-title">Изменяйте изображения в реальном времени</h2>
+                <p class="section-subtitle">Щёлкните по изображению ниже, чтобы заменить его на понравившееся из Библиотеки изображений.</p>
+            </div>
+
+            <div class="playground phcode-no-lp-edit-this">
+                <div class="image-container phcode-no-lp-edit-this">
+                    <img id="replaceable-image" src="images/placeholder.svg" alt="Replaceable image" class="replaceable-image">
+                </div>
+            </div>
+
+            <div class="success-message phcode-no-lp-edit" id="success-message-section3">
+                <p id="success-message-text-section3-url" style="display: none;">Знаете ли вы, что можете скачивать изображения с помощью кнопки «Скачать» <img src="images/download.svg" alt="Скачать" class="inline-icon"> в Библиотеке изображений?</p>
+                <p id="success-message-text-section3-local" style="display: none;">Знаете ли вы, что можно щёлкнуть по изображению, чтобы использовать его, не скачивая?</p>
+            </div>
+
+            <div class="slide-controls phcode-no-lp-edit"></div>
+
+            <div class="hint-content-inline phcode-no-lp-edit" data-section="3">
+                <p style="margin-bottom: 12px; font-weight: 600; color: var(--text-primary);">Чтобы выполнить это задание:</p>
+                <ul>
+                    <li>Нажмите на изображение, чтобы открыть Библиотеку изображений (переключается значком <img src="images/image.svg" alt="Image" class="inline-icon"> на панели инструментов или двойным щелчком).</li>
+                    <li>В Библиотеке изображений: наведите курсор на миниатюры, чтобы просмотреть их</li>
+                    <li>Щёлкните по миниатюре, чтобы разместить её на своей странице, или щёлкните по значку <img src="images/download.svg" alt="Скачать" class="inline-icon">, чтобы сначала скачать её</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 4: Edit Elements Visually -->
+        <div class="paper-card section phcode-no-lp-edit-this" id="section-4" data-section="4">
+            <div class="section-header phcode-no-lp-edit">
+                <h2 class="section-title">Редактируйте элементы визуально</h2>
+                <p class="section-subtitle">Дублируйте<img src="images/duplicate.svg" alt="Дублировать" class="inline-icon"> карточку ниже, чтобы всего получилось <strong>3 карточки</strong>, затем <strong>удалите<img src="images/trash.svg" alt="Удалить" class="inline-icon"> 1 карточку</strong>.</p>
+            </div>
+
+            <div class="progress-toast phcode-no-lp-edit" id="progress-toast-section4">
+                <p id="progress-toast-text-section4">
+                    <span id="card-count-status">1/3 cards</span>,
+                    <span id="delete-count-status">0/1 deleted</span>
+                </p>
+            </div>
+
+            <div class="undo-message phcode-no-lp-edit" id="undo-message-section4">
+                <span class="warning-icon">⚠️</span>
+                <p>Упс! Все карточки удалены. Нажмите <strong><span id="undo-shortcut-section4"></span></strong>, чтобы отменить.</p>
+            </div>
+
+            <div class="playground phcode-no-lp-edit-this">
+                <div class="cards-container phcode-no-lp-edit-this">
+                    <div class="demo-card">
+                        <img src="images/placeholder.svg" alt="Изображение карточки" class="card-image">
+                        <h3 class="card-title">Карточка</h3>
+                        <p class="card-text">Нажмите значок <img src="images/arrowUp.svg" alt="Up" class="inline-icon">&nbsp;на панели инструментов выше, чтобы выбрать родительскую карточку.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-message phcode-no-lp-edit" id="success-message-section4">
+                <span class="success-icon">✓</span>
+                <p id="success-message-text-section4">Отлично! Вы освоили дублирование и удаление элементов.</p>
+            </div>
+
+            <div class="slide-controls phcode-no-lp-edit"></div>
+
+            <div class="hint-content-inline phcode-no-lp-edit" data-section="4">
+                <p style="margin-bottom: 12px; font-weight: 600; color: var(--text-primary);">Чтобы выполнить это задание:</p>
+                <ol style="margin: 0 0 0 20px; padding: 0;">
+                    <li style="margin-bottom: 8px; color: var(--text-primary);">Нажмите на карточку, чтобы выделить её.</li>
+                    <li style="margin-bottom: 8px; color: var(--text-primary);">Используйте кнопку <img src="images/duplicate.svg" alt="Duplicate" class="inline-icon"> или нажмите <strong><span id="duplicate-shortcut"></span></strong>, чтобы дублировать карточки, пока их не станет 3.</li>
+                    <li style="margin-bottom: 8px; color: var(--text-primary);">Выделите любую карточку и используйте кнопку <img src="images/trash.svg" alt="Delete" class="inline-icon"> или нажмите <strong>Delete</strong>, чтобы удалить её.</li>
+                    <li style="margin: 0; color: var(--text-secondary); font-size: 0.9rem;">Подсказка: Отменить действие можно с помощью <strong><span id="undo-shortcut-hint"></span></strong>, а повторить — с помощью <strong><span id="redo-shortcut-hint"></span></strong>.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Section 5: Reorder Elements -->
+        <div class="paper-card section phcode-no-lp-edit-this" id="section-5" data-section="5">
+            <div class="section-header phcode-no-lp-edit">
+                <h2 class="section-title">Изменение порядка элементов перетаскиванием</h2>
+                <p class="section-subtitle">Перетащите любую заметку, чтобы изменить порядок.</p>
+            </div>
+
+            <div class="playground phcode-no-lp-edit-this">
+                <div class="notes-container phcode-no-lp-edit-this">
+                    <div class="sticky-note">Второе место</div>
+                    <div class="sticky-note">Первое место</div>
+                    <div class="sticky-note">Третье место</div>
+                </div>
+            </div>
+
+            <div class="success-message phcode-no-lp-edit" id="success-message-section5">
+                <span class="success-icon">✓</span>
+                <p id="success-message-text-section5">Вы можете перетаскивать элементы в любое место на странице, чтобы менять их порядок.</p>
+            </div>
+
+            <div class="slide-controls phcode-no-lp-edit"></div>
+
+            <div class="hint-content-inline phcode-no-lp-edit" data-section="5">
+                <p style="margin-bottom: 12px; font-weight: 600; color: var(--text-primary);">Чтобы выполнить это задание:</p>
+                <ol style="margin: 0 0 0 20px; padding: 0;">
+                    <li style="margin-bottom: 8px; color: var(--text-primary);">Нажмите и удерживайте любую заметку, чтобы начать перетаскивание</li>
+                    <li style="margin-bottom: 8px; color: var(--text-primary);">Переместите её вверх или вниз, чтобы изменить порядок</li>
+                    <li style="margin-bottom: 8px; color: var(--text-primary);">Отпустите, чтобы поместить её на новое место</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Section 6: Edit Links & Preview Mode (Final Slide) -->
+        <div class="paper-card section phcode-no-lp-edit-this" id="section-6" data-section="6">
+            <div class="section-header phcode-no-lp-edit">
+                <h2 class="section-title">Редактирование ссылок и предпросмотр страницы</h2>
+                <p class="section-subtitle">Выберите значок <img src="images/link.svg" alt="Link" class="inline-icon"> на панели инструментов, чтобы изменить адрес этой ссылки.</p>
+            </div>
+
+            <div class="playground phcode-no-lp-edit-this">
+                <div class="link-demo-container phcode-no-lp-edit-this">
+                    <p class="link-demo-text"><a id="editable-link" href="https://docs.phcode.dev/app-links/live-preview-edit" class="demo-link" target="_blank">Редактировать ссылку</a></p>
+                </div>
+            </div>
+
+            <div class="success-message phcode-no-lp-edit" id="success-message-section6">
+                <span class="success-icon">✓</span>
+                <p id="success-message-text-section6">Вы отредактировали ссылку.</p>
+            </div>
+
+            <div class="mode-explanation phcode-no-lp-edit">
+                <h3 class="mode-title">Режим редактирования и режим предпросмотра</h3>
+                <div class="mode-cards" id="mode-cards-hover">
+                    <div class="mode-card edit-mode-card">
+                        <div class="mode-icon"><i class="fas fa-edit"></i></div>
+                        <div class="mode-info">
+                            <strong>Режим редактирования</strong>
+                            <p>Выбирайте и изменяйте элементы на странице</p>
+                        </div>
+                    </div>
+                    <div class="mode-card preview-mode-card">
+                        <div class="mode-icon"><img src="images/playButton.svg" alt="Воспроизвести" class="mode-icon-svg svg-gold"></div>
+                        <div class="mode-info">
+                            <strong>Режим предпросмотра</strong>
+                            <p>Посмотрите, как вашу страницу увидят посетители</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="mode-hint">Нажмите <strong>F8</strong> или кнопки <span class="play-button-hint"><img src="images/playButton.svg" alt="Play" class="play-hint-svg svg-gold"></span> для переключения режимов.</p>
+            </div>
+
+            <div class="slide-controls phcode-no-lp-edit"></div>
+
+            <div class="hint-content-inline phcode-no-lp-edit" data-section="6">
+                <p style="margin-bottom: 12px; font-weight: 600; color: var(--text-primary);">Советы:</p>
+                <ul style="margin: 0 0 0 20px; padding: 0; list-style-type: disc;">
+                    <li style="margin-bottom: 8px; color: var(--text-primary);">Нажмите на любую ссылку, чтобы выбрать её для редактирования.</li>
+                    <li style="margin-bottom: 8px; color: var(--text-primary);">Включите опцию <strong>«Открыть в новой вкладке»</strong>, чтобы ссылки открывались на отдельной странице.</li>
+                    <li style="margin-bottom: 0; color: var(--text-primary);">Переключитесь в режим предпросмотра (<strong>F8</strong>), чтобы проверить ссылки и взаимодействия</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Section 7: Completion Slide -->
+        <div class="paper-card section completion-slide phcode-no-lp-edit-this" id="section-7" data-section="7">
+            <div class="completion-content phcode-no-lp-edit">
+                <div class="completion-icon">
+                    <img src="images/rocket.svg" alt="Ракета" class="completion-icon-svg svg-orange">
+                </div>
+                <h2 class="completion-title">Вы готовы к работе!</h2>
+                <p class="completion-body">Вы научились редактировать в режиме живого предпросмотра.<br>Откройте папку с вашими HTML-файлами, чтобы начать редактирование.</p>
+
+                <p class="completion-helper">Нужна помощь?</p>
+
+                <div class="resource-links">
+                    <a href="https://www.youtube.com/@phoenixcodeeditor3764" target="_blank" class="resource-link">
+                        <i class="fab fa-youtube"></i>
+                        <span>Ютуб</span>
+                    </a>
+                    <a href="https://docs.phcode.dev/app-links/live-preview-edit" target="_blank" class="resource-link">
+                        <i class="fas fa-book"></i>
+                        <span>Документация</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="slide-controls phcode-no-lp-edit"></div>
+        </div>
+
+        <!-- Section 8: Bonus - Check Layout with Measurements -->
+        <div class="paper-card section bonus-slide phcode-no-lp-edit-this" id="section-8" data-section="8">
+            <div class="section-header phcode-no-lp-edit">
+                <span class="bonus-badge">И ещё кое-что</span>
+                <h2 class="section-title">Проверка макета с помощью измерений</h2>
+                <p class="section-subtitle">Нажмите <img src="images/verticalEllipsis.svg" alt="menu" class="inline-icon"> на панели инструментов и выберите <strong>Показать размеры</strong>, чтобы увидеть, какой блок смещён.</p>
+            </div>
+
+            <div class="playground phcode-no-lp-edit-this">
+                <div class="alignment-demo phcode-no-lp-edit-this">
+                    <div class="align-box" id="align-box-1"><span class="phcode-no-lp-edit">Нажмите <img src="images/verticalEllipsis.svg" alt="menu" class="inline-icon"></span></div>
+                    <div class="align-box misaligned"><span>Блок</span></div>
+                    <div class="align-box"><span>Блок</span></div>
+                </div>
+            </div>
+
+            <div class="slide-controls phcode-no-lp-edit"></div>
+
+            <div class="hint-content-inline phcode-no-lp-edit" data-section="8">
+                <p style="margin-bottom: 12px; font-weight: 600; color: var(--text-primary);">Советы:</p>
+                <ul style="margin: 0 0 0 20px; padding: 0; list-style-type: disc;">
+                    <li style="margin-bottom: 8px; color: var(--text-primary);">Нажмите значок <img src="images/verticalEllipsis.svg" alt="More options" class="inline-icon"> на панели инструментов или щёлкните правой кнопкой мыши, чтобы открыть меню</li>
+                    <li style="margin-bottom: 8px; color: var(--text-primary);">Включите <strong>Показать измерения</strong>, чтобы увидеть направляющие для интервалов и выравнивания</li>
+                    <li style="margin-bottom: 8px; color: var(--text-primary);">Измерения помогают быстро обнаруживать проблемы с выравниванием</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Confetti Container for Celebrations -->
+    <div class="confetti-container phcode-no-lp-edit" id="confetti-container"></div>
+
+    <!-- Play Button Arrows (shown on section 6 hover) -->
+    <div class="arrow-pointer arrow-left" id="arrow-left">
+        <img src="images/arrowUp.svg" alt="Стрелка" class="arrow-svg svg-gold">
+    </div>
+    <div class="arrow-pointer arrow-center" id="arrow-center">
+        <img src="images/arrowUp.svg" alt="Стрелка" class="arrow-svg svg-gold">
+    </div>
+
+    <script src="phoenix-pro.js"></script>
+</body>
+</html>

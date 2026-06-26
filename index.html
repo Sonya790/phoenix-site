@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Straikeball</title>
+    <link rel="stylesheet" href="osnova.css">
+</head>
+<body>
+    <!-- Модальное окно регистрации -->
+        <div id="registerModal" class="modal">
+            <div class="modal-content">
+                <h2>Регистрация</h2>
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Имя:</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPhone">Телефон:</label>
+                        <input type="tel" id="registerPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email:</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Пароль:</label>
+                        <input type="password" id="registerPassword" required>
+                    </div>
+                    <button type="submit">Зарегистрироваться</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Модальное окно входа -->
+        <div id="loginModal" class="modal">
+            <div class="modal-content">
+                <h2>Вход</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email:</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Пароль:</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit">Войти</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Кнопка входа/регистрации в шапке сайта -->
+        <div class="auth-buttons">
+            <button id="loginBtn">Войти</button>
+            <button id="registerBtn">Регистрация</button>
+        </div>
+    <div class="container">
+        <header>
+            <h1>StraikeballArh</h1>
+            <p>Товары для страйкбола</p>
+        </header>
+        <nav>
+            <ul>
+                <li><a href="../all.html" class="active">Все товары</a></li>
+                <li><a href="../granata.html">Гранаты и мины</a></li>
+                <li><a href="../balls.html">Шары</a></li>
+                <li><a href="../gas.html">Газ</a></li>
+                <li><a href="../smoke.html">Дым</a></li>
+                <li><a href="../art.html">СтрайкАрт</a></li>
+            </ul>
+        </nav>
+    </div>
+
+        <!-- Отдельная кнопка корзины -->
+        <div class="cart-btn-container">
+            <button id="cartBtn" class="btn cart-btn">
+                <span class="cart-icon">🛒</span>
+                <span class="cart-count">0</span>
+            </button>
+        </div>
+
+    <div class="search-container">
+        <input type="text" class="search-box" id="searchInput" placeholder="Введите название товара...">
+        <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <div class="container">
+        <section id="granata">
+            <div class="section-title">
+                <h2>Наши товары</h2>
+            </div>
+            <div class="cards-container" id="productList"></div>
+        </section>
+    </div>
+
+    <footer id="contacts">
+        <div class="section-title">
+            <h2>Контакты</h2>
+        </div>
+        <section class="contact-info">
+            <div class="contact-item">
+                <strong>Телефон:</strong> +7 (902) 285-33-33
+            </div>
+            <div class="contact-item">
+                <strong>Email:</strong> <a href="mailto:info@example.com">info@example.com</a>
+            </div>
+        </section>
+    </footer>
+
+    <script>
+        // Массив товаров
+        const products = [
+            {
+                id: 'granata-1',
+                name: 'Граната Воин 3,5 сек',
+                price: 120,
+                description: 'Тип продукта: граната\nМодификация: стайкбольная\nЛинейка: Воин\nВремя действия: 3,5 секунды',
+                image: 'granata.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'gas-1',
+                name: 'Green gas 1000ml',
+                price: 600,
+                description: 'Газ для страйкбольного оружия стандарт',
+                image: 'gas.jpg',
+                category: 'gas'
+            },
+            {
+                id: 'gas-1',
+                name: 'Green gas 1000ml',
+                price: 600,
+                description: 'Газ для страйкбольного оружия силикон +',
+                image: 'gas.jpg',
+                category: 'gas'
+            },
+            {
+                id: 'gas-1',
+                name: 'Green gas 1000ml',
+                price: 600,
+                description: 'Газ для страйкбольного оружия силикон -',
+                image: 'gas.jpg',
+                category: 'gas'
+            },
+            {
+                id: 'gas-1',
+                name: 'Green gas 1000ml',
+                price: 600,
+                description: 'Газ для страйкбольного оружия без силикона',
+                image: 'gas.jpg',
+                category: 'gas'
+            },
+            {
+                id: 'balls-1',
+                name: 'Шары Angry 0,20',
+                price: 850,
+                description: 'Страйкбольные шары Angry',
+                image: 'balls2.jpg',
+                category: 'balls'
+            },
+            {
+                id: 'balls-1',
+                name: 'Шары Angry 0,25',
+                price: 900,
+                description: 'Страйкбольные шары Angry',
+                image: 'balls2.jpg',
+                category: 'balls'
+            },
+            {
+                id: 'balls-1',
+                name: 'Шары Angry 0,28',
+                price: 1070,
+                description: 'Страйкбольные шары Angry',
+                image: 'balls2.jpg',
+                category: 'balls'
+            },
+            {
+                id: 'balls-1',
+                name: 'Шары Angry 0,30',
+                price: 1360,
+                description: 'Страйкбольные шары Angry',
+                image: 'balls2.jpg',
+                category: 'balls'
+            },
+            {
+                id: 'balls-1',
+                name: 'Шары Angry трассер зеленый 0,20',
+                price: 1890,
+                description: 'Страйкбольные шары Angry',
+                image: 'balls.jpg',
+                category: 'balls'
+            },
+            {
+                id: 'balls-1',
+                name: 'Шары Angry трассер зеленый 0,25',
+                price: 1990,
+                description: 'Страйкбольные шары Angry',
+                image: 'balls.jpg',
+                category: 'balls'
+            },
+            {
+                id: 'balls-1',
+                name: 'Шары Angry трассер зеленый 0,28',
+                price: 2190,
+                description: 'Страйкбольные шары Angry',
+                image: 'balls.jpg',
+                category: 'balls'
+            },
+            {
+                id: 'balls-1',
+                name: 'Шары Angry трассер зеленый 0,30',
+                price: 2290,
+                description: 'Страйкбольные шары Angry',
+                image: 'balls.jpg',
+                category: 'balls'
+            },
+            {
+                id: 'smoke-1',
+                name: 'Дым Призрак',
+                price: 360,
+                description: 'Дым "Призрак" A2Tech',
+                image: 'smoke.jpg',
+                category: 'smoke'
+            },
+            {
+                id: 'smoke-1',
+                name: 'Дым Призрак актив',
+                price: 390,
+                description: 'Дым "Призрак" A2Tech',
+                image: 'smoke.jpg',
+                category: 'smoke'
+            },
+            {
+                id: 'smoke-1',
+                name: 'Дым Призрак турбо ',
+                price: 495,
+                description: 'Дым "Призрак" турбо красный, желтый, зеленый, фиолетовый, оранжевый, синий',
+                image: 'smoketur.png',
+                category: 'smoke'
+            },
+            {
+                id: 'smoke-1',
+                name: 'Дым Призрак 60 сек',
+                price: 420,
+                description: 'Дым "Призрак" 60 сек красный, желтый, зеленый, фиолетовый, оранжевый, синий',
+                image: 'smoke60.jpg',
+                category: 'smoke'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната Воин 3,5 сек',
+                price: 130,
+                description: 'Горох: 6 штук',
+                image: 'granata.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната РГД-5 без актив ск',
+                price: 140,
+                description: 'Горох: 4 штуки',
+                image: 'РГД1.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната РГД-5 без актив ск',
+                price: 150,
+                description: 'Горох: 6 штук',
+                image: 'РГД1.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната РГД-5 3,5сек',
+                price: 210,
+                description: 'Горох: 4 штуки',
+                image: 'RGD.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната РГД-5 3,5сек',
+                price: 220,
+                description: 'Горох: 6 штук',
+                image: 'RGD.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната РГД-5 3,5сек',
+                price: 230,
+                description: 'Светошумовая',
+                image: 'RGD.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната РГД-5 3,5сек',
+                price: 250,
+                description: '4мет скоб',
+                image: 'RGD.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната РГД-5 3,5сек розовая',
+                price: 230,
+                description: 'Горох: 6 штук',
+                image: 'RGD.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната РГД-5 2сек',
+                price: 210,
+                description: 'Горох: 4 штуки',
+                image: 'ргд2сек.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната РГД-5 2сек',
+                price: 220,
+                description: 'Горох: 6 штук',
+                image: 'ргд2сек.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната Хатабка 2сек',
+                price: 160,
+                description: 'Горох: 4 штуки',
+                image: 'xatab.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната Хатабка 2сек',
+                price: 170,
+                description: 'Светошумовая',
+                image: 'xatab.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната Хатабка 2сек розовая',
+                price: 170,
+                description: 'Горох: 4 штуки',
+                image: 'xatab.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната Яблоко 3,5сек',
+                price: 130,
+                description: 'Горох: 4 штуки',
+                image: 'apple.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната Яблоко 3,5сек',
+                price: 140,
+                description: 'Горох: 6 штук',
+                image: 'apple.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната Ф-1 без актив. ск.',
+                price: 140,
+                description: 'Горох: 4 штуки',
+                image: 'ф1безактив.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната Ф-1 без актив. ск.',
+                price: 150,
+                description: 'Горох: 6 штук',
+                image: 'ф1безактив.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната Ф-1 3,5сек',
+                price: 210,
+                description: 'Горох: 4 штуки',
+                image: 'ф13,5сек.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната Ф-1 3,5сек',
+                price: 220,
+                description: 'Горох: 6 штук',
+                image: 'ф13,5сек.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната Ф-1 3,5сек',
+                price: 230,
+                description: 'Светошумовая',
+                image: 'ф13,5сек.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната Ф-1 3,5сек',
+                price: 260,
+                description: '6 мет. скоб.',
+                image: 'ф13,5сек.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната Ф-1 3,5сек розовая',
+                price: 220,
+                description: 'Горох: 4 штуки',
+                image: 'ф13,5сек.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната Ф-1 2сек',
+                price: 210,
+                description: 'Горох: 4 штуки',
+                image: 'RGD.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната Ф-1 2сек',
+                price: 220,
+                description: 'Горох: 6 штук',
+                image: 'RGD.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната М67 3,5сек',
+                price: 240,
+                description: 'Горох: 4 штуки',
+                image: 'M67.jpeg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Граната М67 3,5сек',
+                price: 250,
+                description: 'Горох: 6 штук',
+                image: 'M67.jpeg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Мина МС-1',
+                price: 150,
+                description: 'Горох: 4 штуки',
+                image: 'mina1.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Мина МС-1',
+                price: 150,
+                description: 'Акустик',
+                image: 'mina3.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Мина МС-1 электро',
+                price: 180,
+                description: 'Горох: 4 штуки',
+                image: 'mina3.jpg',
+                category: 'granata'
+            },
+            {
+                id: 'granata-1',
+                name: 'Мина Клеймор электро',
+                price: 1200,
+                description: '',
+                image: 'mina4.png',
+                category: 'granata'
+            },
+            {
+                id: 'art-1',
+                name: 'СтрайкАрт РГД-5 горох',
+                price: 310,
+                description: 'Горох: 4 штуки',
+                image: 'art1.jpg',
+                category: 'art'
+            },
+            {
+                id: 'art-1',
+                name: 'СтрайкАрт М67 горох',
+                price: 280,
+                description: 'Горох: 4 штуки',
+                image: 'art2.jpg',
+                category: 'art'
+            },
+            {
+                id: 'art-1',
+                name: 'СтрайкАрт выстрел игла',
+                price: 450,
+                description: 'Шары: 6 штук',
+                image: 'art3.jpg',
+                category: 'art'
+            },
+            {
+                id: 'art-1',
+                name: 'СтрайкАрт выстрел ВОГ-Т',
+                price: 250,
+                description: 'Горох: 4 штуки',
+                image: 'art4.jpg',
+                category: 'art'
+            },
+            {
+                id: 'art-1',
+                name: 'СтрайкАрт выстрел Чекист Г',
+                price: 180,
+                description: 'Горох: 4 штуки',
+                image: 'art5.jpg',
+                category: 'art'
+            }
+        ];
+
+        // Функция фильтрации товаров
+        function filterProducts(category) {
+            return category === 'all' ? products : products.filter(p => p.category === category);
+        }
+
+       // Функция рендеринга карточек товаров
+        function renderProducts(category) {
+            const productList = document.getElementById('productList');
+            if (!productList) return;
+
+            const filteredProducts = filterProducts(category);
+
+            productList.innerHTML = filteredProducts.map(product => `
+                <div class="card">
+                    <img src="${product.image}" alt="${product.name}" class="card-image">
+                    <h3>${product.name}</h3>
+                    <p class="price">${product.price} ₽</p>
+                    <p class="description">${product.description}</p>
+                    <button onclick="addToCart({
+                        id: '${product.id}',
+                        name: '${product.name}',
+                        price: ${product.price},
+                        image: '${product.image}'
+                    })" class="btn cart-btn">Добавить в корзину</button>
+                </div>
+            `).join('');
+        }
+
+        // Функция для добавления товара в категорию
+        function addToCategory(product, category) {
+            const productList = document.getElementById('productList');
+            if (!productList) return;
+
+            const existingProduct = document.querySelector(`[data-product-id="${product.id}"]`);
+
+            if (existingProduct) {
+                existingProduct.innerHTML = `
+                    <div class="card">
+                        <img src="${product.image}" alt="${product.name}" class="card-image">
+                        <h3>${product.name}</h3>
+                        <p class="price">${product.price} ₽</p>
+                        <p class="description">${product.description}</p>
+                        <button onclick="addToCart({
+                            id: '${product.id}',
+                            name: '${product.name}',
+                            price: ${product.price},
+                            image: '${product.image}'
+                        })" class="btn cart-btn">Добавить в корзину</button>
+                    </div>
+                `;
+            } else {
+                const newProduct = document.createElement('div');
+                newProduct.className = 'card';
+                newProduct.dataset.productId = product.id;
+                newProduct.innerHTML = `
+                    <div class="card">
+                        <img src="${product.image}" alt="${product.name}" class="card-image">
+                        <h3>${product.name}</h3>
+                        <p class="price">${product.price} ₽</p>
+                        <p class="description">${product.description}</p>
+                        <button onclick="addToCart({
+                            id: '${product.id}',
+                            name: '${product.name}',
+                            price: ${product.price},
+                            image: '${product.image}'
+                        })" class="btn cart-btn">Добавить в корзину</button>
+                    </div>
+                `;
+                productList.appendChild(newProduct);
+            }
+        }
+
+        // Функция обновления всех товаров в текущей категории
+        function updateCategoryProducts(category) {
+            const filteredProducts = category === 'all' ? products : products.filter(p => p.category === category);
+            renderProducts(category);
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+        });
+
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+
+        // Функция дебаунса
+        function debounce(func, delay) {
+            let timeout;
+            return (...args) => {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => {
+                    func.apply(this, args);
+                }, delay);
+            };
+        }
+
+        // Функция поиска товаров
+        function searchProducts(query) {
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(query.toLowerCase()) ||
+                product.description.toLowerCase().includes(query.toLowerCase())
+            );
+
+            renderResults(filteredProducts);
+        }
+
+        // Функция отображения результатов
+        function renderResults(products) {
+            searchResults.innerHTML = '';
+            
+            if (products.length === 0) {
+                searchResults.innerHTML = '<div class="no-results">Товары не найдены</div>';
+                return;
+            }
+
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}">
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-price">${product.price} ₽</p>
+                        <p>${product.description}</p>
+                        <button onclick="addToCart({
+                            id: '${product.id}',
+                            name: '${product.name}',
+                            price: ${product.price},
+                            image: '${product.image}'
+                        })" class="btn cart-btn">Добавить в корзину</button>
+                    </div>
+                `;
+                searchResults.appendChild(card);
+            });
+        }
+
+        // Добавляем обработчик события с дебаунсом
+        const debouncedSearch = debounce((value) => {
+            searchProducts(value);
+        }, 300);
+
+        searchInput.addEventListener('input', (e) => {
+            if (e.target.value.trim() === '') {
+                searchResults.innerHTML = '<div class="no-results">Введите поисковый запрос</div>';
+                return;
+            }
+            debouncedSearch(e.target.value);
+        });
+
+    // Функция для открытия модального окна
+        function openModal(productId) {
+            const product = products[productId];
+            const modal = document.getElementById('productModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalPrice = document.getElementById('modalPrice');
+            const modalDescription = document.getElementById('modalDescription');
+
+            modalImage.src = product.image;
+            modalTitle.textContent = product.name;
+            modalPrice.textContent = product.price;
+            modalDescription.textContent = product.description;
+
+            modal.style.display = 'block';
+        }
+
+        // Функция для закрытия модального окна
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        // Закрытие по клику вне модального окна
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+               // Обработчик клика по ссылке категории
+                document.querySelectorAll('nav a').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        // Проверяем, является ли ссылка ссылкой на корзину
+                        if (link.pathname.includes('cart.html')) {
+                            // Если это корзина, разрешаем стандартное поведение ссылки
+                            return;
+                        }
+
+                        e.preventDefault();
+                        const category = link.pathname.split('/').pop().replace('.html', '');
+
+                        // Убираем активный класс со всех ссылок
+                        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                        // Добавляем активный класс текущей ссылке
+                        link.classList.add('active');
+
+                        // Обновляем URL для правильной работы браузера
+                        history.pushState(null, '', link.href);
+
+                        // Обновляем товары в категории
+                        updateCategoryProducts(category);
+                    });
+                });
+
+                // Инициализация при загрузке страницы
+                document.addEventListener('DOMContentLoaded', () => {
+                    // Получаем текущую категорию из URL
+                    const currentCategory = window.location.pathname.split('/').pop().replace('.html', '');
+
+                    // Если страница все товары или главная страница, показываем все товары
+                    const initialCategory = currentCategory === 'all' || currentCategory === '' ? 'all' : currentCategory;
+
+                    // Обновляем товары
+                    updateCategoryProducts(initialCategory);
+
+                    // Выделяем активную категорию в навигации
+                    document.querySelector(`nav a[href="../${initialCategory}.html"]`)?.classList.add('active');
+                });
+
+                document.addEventListener('DOMContentLoaded', () => {
+                    // Всегда показываем все товары при первой загрузке
+                    const initialCategory = 'all';
+
+                    // Обновляем товары
+                    updateCategoryProducts(initialCategory);
+
+                    // Выделяем активную категорию в навигации
+                    const navLink = document.querySelector('nav a[href="all.html"]');
+                    if (navLink) {
+                        // Убираем активный класс со всех ссылок
+                        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                        // Добавляем активный класс текущей ссылке
+                        navLink.classList.add('active');
+                    }
+
+                    // Обновляем URL для правильной работы браузера
+                    history.pushState(null, '', 'all.html');
+                });
+        // Функция для обновления счетчика корзины
+        function updateCartCount() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartCount = document.querySelector('.cart-count');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+
+        // Обновление счетчика при добавлении товара в корзину
+        function addToCart(product) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            const existingItem = cart.find(item => item.id === product.id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount(); // Обновляем счетчик
+
+            alert('Товар добавлен в корзину!');
+        }
+        
+        // Обновление корзины: переход только после авторизации
+        document.getElementById('cartBtn').addEventListener('click', () => {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                window.location.href = 'cart.html'; // Переход в корзину
+            } else {
+                alert('Пожалуйста, войдите или зарегистрируйтесь, чтобы просмотреть корзину.');
+                document.getElementById('loginModal').style.display = 'block'; // Открываем окно входа
+            }
+        });
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            updateCartCount();
+        });
+
+        // Добавляем функцию обновления отображения корзины
+        function updateCartDisplay() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartElement = document.querySelector('.cart-container');
+
+            if (cartElement) {
+                cartElement.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <h3>${item.name}</h3>
+                            <p>Количество: ${item.quantity}</p>
+                            <p>Цена: ${item.price} ₽</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+        // Функция для хеширования пароля (упрощенная версия)
+        function hashPassword(password) {
+            let hash = 0;
+            for (let i = 0; i < password.length; i++) {
+                const char = password.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return hash.toString();
+        }
+
+        // Функция регистрации
+        function registerUser(name, phone, email, password) {
+            // Проверяем, есть ли уже такой email
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const existingUser = users.find(user => user.email === email);
+
+            if (existingUser) {
+                throw new Error('Пользователь с таким email уже существует');
+            }
+
+            // Создаем нового пользователя
+            const newUser = {
+                id: Date.now().toString(),
+                name,
+                phone,
+                email,
+                password: hashPassword(password),
+                cart: JSON.parse(localStorage.getItem('cart')) || []
+            };
+
+            // Сохраняем пользователя
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+
+            // Сохраняем в localStorage текущего пользователя
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+
+            return newUser;
+        }
+
+        // Функция входа
+        function loginUser(email, password) {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const hashedPassword = hashPassword(password);
+
+            const user = users.find(u => u.email === email && u.password === hashedPassword);
+
+            if (!user) {
+                throw new Error('Неверный email или пароль');
+            }
+
+            // Сохраняем в localStorage текущего пользователя
+            localStorage.setItem('currentUser', JSON.stringify(user));
+
+            return user;
+        }
+
+        // Инициализация обработчиков событий
+        document.addEventListener('DOMContentLoaded', () => {
+            // Открытие модальных окон
+            document.getElementById('loginBtn').addEventListener('click', () => {
+                document.getElementById('loginModal').style.display = 'block';
+            });
+
+            document.getElementById('registerBtn').addEventListener('click', () => {
+                document.getElementById('registerModal').style.display = 'block';
+            });
+
+            // Закрытие модальных окон
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            });
+
+            // Обработка формы регистрации
+            document.getElementById('registerForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const name = document.getElementById('registerName').value;
+                const phone = document.getElementById('registerPhone').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+
+                try {
+                    registerUser(name, phone, email, password);
+                    alert('Регистрация успешна!');
+                    document.getElementById('registerModal').style.display = 'none';
+                    updateAuthButtons();
+                } catch (error) {
+                    alert(error.message);
+                }
+            });
+
+            // Обработка формы входа
+            document.getElementById('loginForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+
+                try {
+                    const users = JSON.parse(localStorage.getItem('users')) || [];
+                    const hashedPassword = hashPassword(password);
+
+                    const user = users.find(u => u.email === email && u.password === hashedPassword);
+
+                    if (!user) {
+                        throw new Error('Неверный email или пароль');
+                    }
+
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+
+                    if (user.isAdmin) {
+                        window.location.href = 'admin.html';
+                    } else {
+                        alert('Добро пожаловать!');
+                        updateAuthButtons();
+                    }
+                } catch (error) {
+                    alert(error.message);
+                }
+            });
+
+            // Обновление кнопок аутентификации
+            function updateAuthButtons() {
+                const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+                const authButtons = document.querySelector('.auth-buttons');
+
+                if (currentUser) {
+                    authButtons.innerHTML = `
+                        <span>Привет, ${currentUser.name}!</span>
+                        <button id="logoutBtn">Выйти</button>
+                    `;
+
+                    document.getElementById('logoutBtn').addEventListener('click', () => {
+                        localStorage.removeItem('currentUser');
+                        updateAuthButtons();
+                    });
+                } else {
+                    authButtons.innerHTML = `
+                        <button id="loginBtn">Войти</button>
+                        <button id="registerBtn">Регистрация</button>
+                    `;
+
+                    document.getElementById('loginBtn').addEventListener('click', () => {
+                        document.getElementById('loginModal').style.display = 'block';
+                    });
+
+                    document.getElementById('registerBtn').addEventListener('click', () => {
+                        document.getElementById('registerModal').style.display = 'block';
+                    });
+                }
+            }
+
+            // Проверяем авторизован ли пользователь при загрузке страницы
+            updateAuthButtons();
+        });
+        // Добавление админ-панели
+        function initAdminPanel() {
+            const adminPanel = document.createElement('div');
+            adminPanel.className = 'admin-panel';
+            adminPanel.innerHTML = `
+                <button onclick="location.href='admin.html'">Админ-панель</button>
+                <button onclick="location.href='analytics.html'">Аналитика</button>
+            `;
+            document.body.appendChild(adminPanel);
+        }
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', () => {
+            initCart();
+            initAdminPanel();
+        });
+        
+        function createAdmin(email, password) {
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const existingUser = users.find(user => user.email === email);
+
+            if (existingUser) {
+                throw new Error('Пользователь с таким email уже существует');
+            }
+
+            const admin = {
+                id: Date.now().toString(),
+                name: 'Администратор',
+                email,
+                password: hashPassword(password),
+                isAdmin: true
+            };
+
+            users.push(admin);
+            localStorage.setItem('users', JSON.stringify(users));
+            return admin;
+        }
+    </script>
+</body>
+</html>
+

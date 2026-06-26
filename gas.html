@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Straikeball</title>
+    <link rel="stylesheet" href="osnova.css">
+</head>
+    <body>
+      <!-- Секция товаров -->
+        <section id="gas">
+            <div class="section-title">
+                <h1>Газ</h1>
+            </div>
+                    <!-- Навигация -->
+        <nav>
+            <ul>
+                <li><a href="../index.html">Главная</a></li>
+                <li><a href="../cart.html">Корзина</a></li>
+            </ul>
+        </nav>
+
+            <div class="cards-container">
+                <!-- Карточка услуги -->
+                <article class="card">
+                    <img src="gas.jpg" alt="Услуга 1" class="card-image">
+                    <h3 class="card-title">Green gas 1000ml</h3>
+                    <p class="card-price">от 650 ₽</p>
+                    <p class="card-description">В наличии: стандарт, силикон+, силикон-, без силикона</p>
+                     <button onclick="addToCart({
+                        id: 'gas-1',
+                        name: 'Green gas 100ml',
+                        price: 850,
+                        image: 'gas.jpg'
+                    })" class="btn cart-btn">Добавить в корзину</button>
+                </article>
+
+
+                <!-- Добавьте больше карточек услуг здесь -->
+            </div>
+        </section>
+    <!-- Контакты -->
+        <footer id="contacts">
+            <div class="section-title">
+                <h2>Контакты</h2>
+            </div>
+            <section class="contact-info">
+                <div class="contact-item">
+                    <strong>Телефон:</strong> +7 (902) 285-33-33
+                </div>
+                <div class="contact-item">
+                    <strong>Email:</strong> <a href="mailto:info@example.com">info@example.com</a>
+                </div>
+                <div class="contact-item">
+                    <strong>Адрес:</strong> г. Москва, ул. Примерная, д. 123
+                </div>
+            </section>
+        </footer>
+    <script>
+        // Инициализация корзины
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Функция для добавления товара в корзину
+        function addToCart(product) {
+            console.log('Добавление товара:', product);
+            
+            const existingItem = cart.find(item => item.id === product.id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            alert('Товар добавлен в корзину!');
+        }
+    </script>
+    </body>
+</html>
