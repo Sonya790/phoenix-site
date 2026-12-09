@@ -15,6 +15,10 @@ pipeline {
         stage('Test') {
             steps {
                 sh 'test -s index.html'
+                sh 'test -s art.html'
+                sh 'test -s Dockerfile'
+                sh 'grep -qi "<html" index.html'
+                sh 'echo "All file tests passed"'
             }
         }
 
@@ -30,8 +34,14 @@ pipeline {
                 sh 'docker run -d --name phoenix-web -p 8081:80 phoenix-site'
             }
         }
+
+        stage('Smoke Test') {
+            steps {
+                sh 'curl -f --retry 5 --retry-connrefused http://localhost:8081/ -o /dev/null'
+                sh 'curl -f http://localhost:8081/art.html -o /dev/null'
+                sh 'echo "Website is available"'
+            }
+        }
     }
 }
-
-
 
