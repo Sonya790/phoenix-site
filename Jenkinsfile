@@ -15,6 +15,7 @@ pipeline {
         stage('Test') {
             steps {
                 sh 'test -s index.html'
+                sh 'test -s nonexistent.html'
                 sh 'test -s art.html'
                 sh 'test -s Dockerfile'
                 sh 'grep -qi "<html" index.html'
