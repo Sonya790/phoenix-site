@@ -19,10 +19,21 @@ jobs:
       - name: Run Docker container
         run: docker run -d --name phoenix-web -p 8081:80 phoenix-site
 
+      - name: Wait for Nginx
+        run: sleep 10
+
       - name: Test website
         run: |
-          curl -f --retry 5 --retry-connrefused http://localhost:8081/
-          curl -f http://localhost:8081/art.html
+          curl -f --retry 5 --retry-all-errors http://127.0.0.1:8081/
+          curl -f http://127.0.0.1:8081/art.html
 
       - name: Check container status
-        run: docker ps
+        if: always()
+        run: |
+          docker ps -a
+          docker logs phoenix-web
+
+
+
+
+
