@@ -2,7 +2,8 @@ name: CI Build Docker
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -14,3 +15,14 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t phoenix-site .
+
+      - name: Run Docker container
+        run: docker run -d --name phoenix-web -p 8081:80 phoenix-site
+
+      - name: Test website
+        run: |
+          curl -f --retry 5 --retry-connrefused http://localhost:8081/
+          curl -f http://localhost:8081/art.html
+
+      - name: Check container status
+        run: docker ps
